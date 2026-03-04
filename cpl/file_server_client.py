@@ -1,4 +1,6 @@
-from io import TextIOWrapper
+# Общий тип рещультата загрузки файла клиентом
+# Вид: (http-код, сообщение)
+type ServerLoadResult = tuple[int, str]
 
 
 # Определим общий класс для клиента загрузки файлов на сервер
@@ -12,5 +14,18 @@ class FileServerClient:
     def __init__(self, url):
         self.url = url
 
-    def upload(self, file: TextIOWrapper):
+    def upload(self, file) -> ServerLoadResult:
         raise NotImplementedError
+
+
+class AsyncServerClient(FileServerClient):
+    def __init__(self, url):
+        super().__init__(url)
+
+    async def upload(self, file) -> ServerLoadResult:
+        pass
+
+
+class SyncServerClient(FileServerClient):
+    def __init__(self, url):
+        super().__init__(url)

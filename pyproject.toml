@@ -4,11 +4,19 @@ version = "0.1.0"
 description = ""
 authors = [{ name = "KuleminR", email = "romankulemin07@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = ["pytest (>=9.0.2,<10.0.0)"]
+
+[dependency-groups]
+test = ["pytest (>=9.0.2,<10.0.0)"]
+
+[tool.poetry.group.test]
+optional = true
+
+# Для более удобного запуска
+[project.scripts]
+cpl = "cpl.main:main"
 
 [tool.poetry]
-package-mode = false
-
+packages = [{ include = "cpl" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
