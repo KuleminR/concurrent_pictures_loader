@@ -2,8 +2,8 @@ import argparse
 import os
 from pathlib import Path
 
-from cpl.file_server_client import AsyncServerClient
-from cpl.loader import AsyncConcurrentLoader, Loaders
+from cpl.file_server_client import AsyncServerClient, SyncServerClient
+from cpl.loader import AsyncConcurrentLoader, Loaders, ThreadedConcurrentLoader
 
 
 # Определяем аргументы командной строки
@@ -52,11 +52,15 @@ def main():
         case Loaders.ASYNC:
             async_client = AsyncServerClient(args.target_url)
             loader = AsyncConcurrentLoader(
-                client=async_client, max_simultanious_load=args.max_concurrent_upload
+                client=async_client, max_simultaneous_load=args.max_concurrent_upload
             )
 
         case Loaders.THREADED:
-            pass
+            sync_client = SyncServerClient(args.target_url)
+
+            loader = ThreadedConcurrentLoader(
+                client=sync_client, max_simultaneous_load=args.max_concurrent_upload
+            )
 
     # запустить лоадер и собрать результаты
     result = loader.load(files)

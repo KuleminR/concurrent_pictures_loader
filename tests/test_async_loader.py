@@ -1,4 +1,4 @@
-from cpl.loader import AsyncConcurrentLoader
+from cpl.loader.async_loader import AsyncConcurrentLoader
 from fake.file_server_client import FakeAsyncFileServerClient
 
 
@@ -15,7 +15,7 @@ def test_successfull_loading(test_files: list[str]):
     # используем фейковый клиент, который хранит загруженные файлы
     # их можно будет проверить после получения результата
     fake_client = FakeAsyncFileServerClient("http://example.com")
-    loader = AsyncConcurrentLoader(client=fake_client, max_simultanious_load=2)
+    loader = AsyncConcurrentLoader(client=fake_client, max_simultaneous_load=2)
 
     result = loader.load(test_files)
 
