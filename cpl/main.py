@@ -3,7 +3,9 @@ import os
 from pathlib import Path
 
 from cpl.file_server_client import AsyncServerClient, SyncServerClient
-from cpl.loader import AsyncConcurrentLoader, Loaders, ThreadedConcurrentLoader
+from cpl.loader.base import Loaders
+from cpl.loader.async_loader import AsyncConcurrentLoader
+from cpl.loader.threaded_loader import ThreadedConcurrentLoader
 
 
 # Определяем аргументы командной строки
@@ -66,7 +68,8 @@ def main():
     result = loader.load(files)
 
     # Вывод результатов в консоль
-    print(result)
+    for r in result:
+        print(f"Loaded file {r[0]} with result: {r[1]}")
 
     return 0
 

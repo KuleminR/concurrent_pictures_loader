@@ -1,4 +1,5 @@
 import asyncio
+import traceback
 
 from cpl.loader.base import ConcurrentLoader, LoadOneResult, LoadResult
 from cpl.file_server_client import AsyncServerClient
@@ -39,6 +40,8 @@ class AsyncConcurrentLoader(ConcurrentLoader):
                 with open(filename, "rb") as f:
                     result = await self.client.upload(f)
 
-                    return (filename, result[1])
+                return (filename, result[1])
             except Exception as e:
+                traceback.print_exception(e)
+
                 return (filename, str(e))

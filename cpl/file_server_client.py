@@ -1,4 +1,6 @@
-# Общий тип рещультата загрузки файла клиентом
+import httpx
+
+# Общий тип результата загрузки файла клиентом
 # Вид: (http-код, сообщение)
 type ServerLoadResult = tuple[int, str]
 
@@ -23,9 +25,21 @@ class AsyncServerClient(FileServerClient):
         super().__init__(url)
 
     async def upload(self, file) -> ServerLoadResult:
-        pass
+        async with httpx.AsyncClient() as client:
+            files = {"upload-file": file}
+
+            r = await client.post(self.url, files=files)
+
+        return (r.status_code, r.text)
 
 
 class SyncServerClient(FileServerClient):
     def __init__(self, url):
         super().__init__(url)
+
+    def upload(self, file) -> ServerLoadResult:
+        files = {"upload-file": file}
+
+        r = httpx.post(self.url, files=files)
+
+        return (r.status_code, r.text)

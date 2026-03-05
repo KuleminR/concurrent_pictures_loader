@@ -1,4 +1,5 @@
 import concurrent.futures
+import traceback
 
 from cpl.loader.base import ConcurrentLoader, LoadOneResult, LoadResult
 from cpl.file_server_client import SyncServerClient
@@ -37,4 +38,6 @@ class ThreadedConcurrentLoader(ConcurrentLoader):
 
                 return (filename, result[1])
         except Exception as e:
+            traceback.print_exception(e)
+
             return (filename, str(e))
